@@ -280,6 +280,9 @@ export default function Home() {
       </button>
 
       <div className="w-full max-w-2xl">
+        <h1 className="sr-only">
+          Free Password Generator — Strong, Random & Memorable Passwords
+        </h1>
         <p className="text-center text-sm text-black/60 dark:text-white/60 mb-4">
           Passwords are generated locally in your browser and never sent
           anywhere.
