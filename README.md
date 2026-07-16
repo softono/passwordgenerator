@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Password Generator
 
-## Getting Started
+A simple, single-page password generator inspired by [Proton Pass](https://proton.me/pass/password-generator) and [LastPass](https://www.lastpass.com/features/password-generator). Generates three passwords at once, supports random and memorable password types, and works entirely in your browser — nothing is sent to a server.
 
-First, run the development server:
+## Features
+
+- **Two password types**
+  - **Random** — a character-based password with a configurable length (8–64).
+  - **Memorable** — a passphrase built from a word list with a configurable word count (3–8) and separator (dot, hyphens, periods, commas, underscores, numbers, or symbols).
+- **Options** — toggle Uppercase, Lowercase, Numbers, and Symbols independently. At least one must stay selected.
+- **Editable length/word count** — drag the slider or type a value directly.
+- **Three passwords shown at once**, each with a one-click Copy button.
+- **Dark / light mode** toggle, persisted to `localStorage` and matched to system preference on first load.
+- Cryptographically secure randomness via `crypto.getRandomValues` (no `Math.random`).
+
+## Getting started
+
+Install dependencies and run the dev server with [Bun](https://bun.sh):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app. Edit `src/app/page.tsx` — the page auto-updates as you save.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script                | Description                             |
+| ---------------------- | ---------------------------------------- |
+| `bun run dev`          | Start the development server             |
+| `bun run build`        | Build for production                     |
+| `bun run start`        | Run the production build                 |
+| `bun run lint`         | Lint the codebase with ESLint            |
+| `bun run typecheck`    | Type-check with `tsc --noEmit`           |
+| `bun run format`       | Format the `src` directory with Prettier |
+| `bun run format:check` | Check formatting without writing changes |
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js](https://nextjs.org) (App Router)
+- [React](https://react.dev) 19
+- [TypeScript](https://www.typescriptlang.org) 7
+- [Tailwind CSS](https://tailwindcss.com) 4
