@@ -182,7 +182,11 @@ function CopyButton({ value }: { value: string }) {
 }
 
 export default function Home() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("dark"),
+  );
   const [type, setTypeState] = useState<PasswordType>("random");
   const [length, setLength] = useState(16);
   const [wordCount, setWordCount] = useState(4);
@@ -209,12 +213,11 @@ export default function Home() {
   }, [type, length, wordCount, options, separator]);
 
   useEffect(() => {
+    // Regenerating pulls from crypto.getRandomValues, an impure side
+    // effect that can't run during render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     generate();
   }, [generate]);
-
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
 
   const toggleTheme = () => {
     const next = !dark;
@@ -359,9 +362,8 @@ export default function Home() {
                   const raw = Number(e.target.value);
                   if (Number.isNaN(raw)) return;
                   const clamped = Math.min(max, Math.max(min, raw));
-                  type === "random"
-                    ? setLength(clamped)
-                    : setWordCount(clamped);
+                  if (type === "random") setLength(clamped);
+                  else setWordCount(clamped);
                 }}
                 className="w-14 text-sm font-mono tabular-nums text-center rounded-md bg-black/5 dark:bg-white/10 px-2 py-0.5 border border-transparent focus:border-indigo-500 focus:outline-none"
               />
