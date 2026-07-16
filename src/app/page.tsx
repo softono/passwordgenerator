@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 type PasswordType = "random" | "memorable";
 
@@ -182,11 +182,10 @@ function CopyButton({ value }: { value: string }) {
 }
 
 export default function Home() {
-  const [dark, setDark] = useState(
-    () =>
-      typeof document !== "undefined" &&
-      document.documentElement.classList.contains("dark"),
-  );
+  // Server always renders with the "dark" class (see layout.tsx) to avoid a
+  // flash for the common case. If the user previously chose light, correct
+  // it here before paint.
+  const [dark, setDark] = useState(true);
   const [type, setTypeState] = useState<PasswordType>("random");
   const [length, setLength] = useState(16);
   const [wordCount, setWordCount] = useState(4);
@@ -218,6 +217,16 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     generate();
   }, [generate]);
+
+  useLayoutEffect(() => {
+    // One-time correction from the external localStorage preference,
+    // synced before paint so there's no visible flash.
+    if (localStorage.getItem("theme") === "light") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setDark(false);
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
 
   const toggleTheme = () => {
     const next = !dark;
