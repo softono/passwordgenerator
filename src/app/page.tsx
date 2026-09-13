@@ -120,6 +120,7 @@ function generateRandom(length: number, options: Options): string {
 }
 
 const SEPARATORS = {
+  none: { label: "Nothing", char: "" },
   dot: { label: "Dot", char: "." },
   hyphens: { label: "Hyphens", char: "-" },
   periods: { label: "Periods", char: "." },
@@ -156,9 +157,43 @@ function generateMemorable(
     const i = randomInt(words.length);
     words[i] = words[i] + randomInt(100);
   }
+  if (options.symbols) {
+    const i = randomInt(words.length);
+    words[i] = words[i] + pick(CHARSETS.symbols);
+  }
   return words
     .map((w, i) => (i < words.length - 1 ? w + separatorChar(separator) : w))
     .join("");
+}
+
+function Logo({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className={className}
+      role="img"
+      aria-label="Password Generator logo"
+    >
+      <rect width="32" height="32" rx="8" fill="#4f46e5" />
+      <path
+        d="M11 14v-3a5 5 0 0 1 10 0v3"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="2.25"
+        strokeLinecap="round"
+      />
+      <rect
+        x="8.5"
+        y="14"
+        width="15"
+        height="11"
+        rx="2.5"
+        fill="#ffffff"
+      />
+      <circle cx="16" cy="18.75" r="1.6" fill="#4f46e5" />
+      <rect x="15.25" y="19.75" width="1.5" height="2.75" rx="0.75" fill="#4f46e5" />
+    </svg>
+  );
 }
 
 function CopyButton({ value }: { value: string }) {
@@ -188,14 +223,14 @@ export default function Home() {
   const [dark, setDark] = useState(true);
   const [type, setTypeState] = useState<PasswordType>("random");
   const [length, setLength] = useState(16);
-  const [wordCount, setWordCount] = useState(4);
+  const [wordCount, setWordCount] = useState(2);
   const [options, setOptions] = useState<Options>({
     uppercase: true,
     lowercase: true,
     numbers: true,
-    symbols: true,
+    symbols: false,
   });
-  const [separator, setSeparator] = useState<Separator>("dot");
+  const [separator, setSeparator] = useState<Separator>("none");
   const [passwords, setPasswords] = useState<string[]>(["", "", ""]);
 
   const setType = (next: PasswordType) => {
@@ -289,12 +324,15 @@ export default function Home() {
       </button>
 
       <div className="w-full max-w-2xl">
-        <h1 className="sr-only">
-          Free Password Generator — Strong, Random & Memorable Passwords
-        </h1>
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <Logo className="w-8 h-8 shrink-0" />
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+            Free Password Generator
+          </h1>
+        </div>
         <p className="text-center text-sm text-black/60 dark:text-white/60 mb-4">
-          Passwords are generated locally in your browser and never sent
-          anywhere.
+          Strong, random & memorable passwords — generated locally in your
+          browser and never sent anywhere.
         </p>
 
         <section className="rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 shadow-sm p-4 sm:p-6">
@@ -359,31 +397,50 @@ export default function Home() {
 
           {/* Length / word count */}
           <div className="mb-4">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center justify-between mb-2 gap-2">
               <label htmlFor="length" className="text-sm font-medium">
                 {type === "random" ? "Length" : "Words"}
               </label>
-              <input
-                type="number"
-                min={type === "random" ? 8 : 3}
-                max={type === "random" ? 64 : 8}
-                value={type === "random" ? length : wordCount}
-                onChange={(e) => {
-                  const min = type === "random" ? 8 : 3;
-                  const max = type === "random" ? 64 : 8;
-                  const raw = Number(e.target.value);
-                  if (Number.isNaN(raw)) return;
-                  const clamped = Math.min(max, Math.max(min, raw));
-                  if (type === "random") setLength(clamped);
-                  else setWordCount(clamped);
-                }}
-                className="w-14 text-sm font-mono tabular-nums text-center rounded-md bg-black/5 dark:bg-white/10 px-2 py-0.5 border border-transparent focus:border-indigo-500 focus:outline-none"
-              />
+              <div className="flex items-center gap-2">
+                {type === "random" && (
+                  <div className="flex gap-2">
+                    {[8, 16, 32].map((n) => (
+                      <button
+                        key={n}
+                        onClick={() => setLength(n)}
+                        className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+                          length === n
+                            ? "bg-indigo-600 text-white dark:bg-indigo-500"
+                            : "border border-black/10 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10"
+                        }`}
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <input
+                  type="number"
+                  min={type === "random" ? 8 : 2}
+                  max={type === "random" ? 64 : 8}
+                  value={type === "random" ? length : wordCount}
+                  onChange={(e) => {
+                    const min = type === "random" ? 8 : 2;
+                    const max = type === "random" ? 64 : 8;
+                    const raw = Number(e.target.value);
+                    if (Number.isNaN(raw)) return;
+                    const clamped = Math.min(max, Math.max(min, raw));
+                    if (type === "random") setLength(clamped);
+                    else setWordCount(clamped);
+                  }}
+                  className="w-14 text-sm font-mono tabular-nums text-center rounded-md bg-black/5 dark:bg-white/10 px-2 py-0.5 border border-transparent focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
             </div>
             <input
               id="length"
               type="range"
-              min={type === "random" ? 8 : 3}
+              min={type === "random" ? 8 : 2}
               max={type === "random" ? 64 : 8}
               value={type === "random" ? length : wordCount}
               onChange={(e) =>

@@ -73,8 +73,8 @@ export const metadata: Metadata = {
     description,
     images: ["/opengraph-image"],
   },
-  icons: {
-    icon: "/favicon.ico",
+  formatDetection: {
+    telephone: false,
   },
 };
 
@@ -91,6 +91,7 @@ const jsonLd = {
   name: "Password Generator",
   url: siteUrl,
   description,
+  image: `${siteUrl}/apple-icon`,
   applicationCategory: "SecurityApplication",
   operatingSystem: "Any",
   offers: {
@@ -102,6 +103,7 @@ const jsonLd = {
     "@type": "Organization",
     name: "Softono",
     url: "https://softono.com",
+    logo: `${siteUrl}/apple-icon`,
   },
 };
 

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BRAND_COLOR, LockMark } from "./_brand";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -18,7 +19,20 @@ export default function Image() {
         fontFamily: "sans-serif",
       }}
     >
-      <div style={{ fontSize: 96, marginBottom: 24, display: "flex" }}>🔐</div>
+      <div
+        style={{
+          width: 128,
+          height: 128,
+          borderRadius: 28,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: BRAND_COLOR,
+          marginBottom: 32,
+        }}
+      >
+        <LockMark size={128} />
+      </div>
       <div
         style={{
           fontSize: 64,
